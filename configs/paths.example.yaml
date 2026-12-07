@@ -1,0 +1,53 @@
+# Copy this file to configs/paths.yaml and edit only the paths that differ.
+runtime:
+  python: python
+  iqa_python: python
+  hf_home: ~/.cache/huggingface
+  output_root: outputs/reproduction
+  # Set true after both Hugging Face repositories are present in hf_home.
+  local_files_only: false
+
+model:
+  model_id: acceptee/DiT4SR
+  base_model_id: stabilityai/stable-diffusion-3.5-medium
+  variant: dit4sr_q
+  # Leave empty to let Hugging Face load the DiT4SR implementation.
+  dit4sr_code_dir: ""
+
+policy:
+  selection_file: configs/dit4sr/selection_top8.json
+  cost_file: configs/dit4sr/block_backward_costs.csv
+
+datasets:
+  ucm:
+    train_dir: data/ucmerced/train_hr
+    eval_dir: data/ucmerced/val419_clean_hr
+    hr_dir: data/ucmerced/val_hr
+    eval_manifest: data/ucmerced/val_eval_manifest.csv
+    classifier_checkpoint: outputs/ucmerced_resnet18_classifier/best_classifier.pt
+    importance_csv: configs/dit4sr/importance_ucm.csv
+    threshold: 0.0635
+    schedule: [8, 4, 6, 6, 5, 6]
+    num_eval: 419
+
+  aid:
+    train_dir: data/aid2520/train_hr
+    eval_dir: data/aid2520/val_hr
+    hr_dir: data/aid2520/val_hr
+    eval_manifest: data/aid2520/val_eval_manifest.csv
+    classifier_checkpoint: outputs/aid2520_resnet18_classifier/best_classifier.pt
+    importance_csv: configs/dit4sr/importance_aid.csv
+    threshold: 0.0632
+    schedule: [8, 8, 5, 4, 6, 6]
+    num_eval: 420
+
+  nwpu:
+    train_dir: data/nwpu2520/train_hr
+    eval_dir: data/nwpu2520/test_hr
+    hr_dir: data/nwpu2520/test_hr
+    eval_manifest: data/nwpu2520/test_eval_manifest.csv
+    classifier_checkpoint: outputs/nwpu2520_v11_classifier_20261029/best_classifier.pt
+    importance_csv: configs/dit4sr/importance_nwpu.csv
+    threshold: 0.0634
+    schedule: [8, 5, 5, 5, 5, 6]
+    num_eval: 420

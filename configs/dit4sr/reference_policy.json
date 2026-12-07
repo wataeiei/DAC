@@ -1,5 +1,6 @@
 {
-  "backbone": "DiT4SR-Q",
+  "backbone": "DiT4SR",
+  "variant": "dit4sr_q",
   "num_blocks": 24,
   "lora_blocks": [
     0,

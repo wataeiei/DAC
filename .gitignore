@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+configs/paths.yaml
 
 # Editors and OS files
 .idea/

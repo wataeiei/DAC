@@ -11,6 +11,7 @@ opencv-python
 pandas==2.3.3
 peft
 Pillow
+PyYAML
 pyiqa
 pytest
 safetensors

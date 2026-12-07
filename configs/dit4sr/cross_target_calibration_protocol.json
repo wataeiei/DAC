@@ -1,4 +1,6 @@
 {
+  "status": "legacy_pre_conservative_protocol",
+  "warning": "This file records the earlier unconstrained cross-target scan and is not the final paper policy. Use reference_policy.json and frozen_strategy_protocol.json.",
   "method": "global threshold only",
   "placement": "UCM-selected Top-8 retained across datasets",
   "noise_anchors": [

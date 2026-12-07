@@ -33,7 +33,10 @@ Datasets, pretrained weights, generated images, adapters, checkpoints, profiler 
 | External baseline | `experiments/lcsb_aid_20261102/` |
 | Figure reproduction | `paper_results/reproducible_figures/` |
 
-See [`docs/CODE_MAP.md`](docs/CODE_MAP.md) for a detailed map and [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the experiment-to-script index.
+See [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md) for the complete
+from-scratch workflow, [`docs/CODE_MAP.md`](docs/CODE_MAP.md) for a detailed
+map, and [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for the experiment-to-script
+index.
 
 ## Environment
 
@@ -72,6 +75,28 @@ data/
 
 The split builders record seeds, class labels, source-relative paths, and hashes. Original datasets must be obtained under their respective licenses.
 
+## Quick start
+
+```bash
+cp configs/paths.example.yaml configs/paths.yaml
+# Edit local paths, then verify the machine and data.
+python scripts/reproduce.py check --config configs/paths.yaml --datasets ucm --mode quick
+# Ten updates and two evaluation images; validates execution, not paper metrics.
+bash scripts/run_quick_demo.sh configs/paths.yaml
+```
+
+The complete three-dataset, three-seed workflow is:
+
+```bash
+python scripts/reproduce.py check \
+  --config configs/paths.yaml --datasets ucm aid nwpu --mode formal
+bash scripts/run_main_experiment.sh configs/paths.yaml
+```
+
+Commands are logged and completed stages are resumed automatically. The frozen
+placement, target importance tables, cost profile, thresholds, and schedules
+are included under [`configs/dit4sr/`](configs/dit4sr/).
+
 ## Reproduction workflow
 
 1. **Prepare a split.** Use the appropriate `build_*_split.py` or `prepare_dota_pilot.py` script.
@@ -81,7 +106,12 @@ The split builders record seeds, class labels, source-relative paths, and hashes
 5. **Evaluate.** Generate SR outputs, compute IQA and semantic metrics, and aggregate paired results.
 6. **Measure device cost.** Use the runtime, reload-boundary, and energy-ledger utilities on an otherwise idle device.
 
-The frozen DiT4SR reference policy and calibration records are in [`configs/dit4sr/`](configs/dit4sr/). Full stage ordering and cost boundaries are described in [`DAC_END_TO_END_BENCHMARK.md`](DAC_END_TO_END_BENCHMARK.md).
+The frozen DiT4SR reference policy and calibration records are in
+[`configs/dit4sr/`](configs/dit4sr/). Full commands, data preparation, expected
+metrics, resumption behavior, and troubleshooting are in
+[`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md). Stage ordering and
+cost boundaries are also described in
+[`DAC_END_TO_END_BENCHMARK.md`](DAC_END_TO_END_BENCHMARK.md).
 
 ## Validation
 
@@ -89,6 +119,7 @@ Run the portable checks with:
 
 ```bash
 python -m compileall -q .
+python -m unittest -v test_final_conservative_policy.py
 python -m pytest -q \
   test_auto_select_lora_bypass.py \
   test_build_dit_sr_threshold_lora.py \

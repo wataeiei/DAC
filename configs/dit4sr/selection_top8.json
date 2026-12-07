@@ -1,0 +1,30 @@
+{
+  "model_id": "acceptee/DiT4SR",
+  "base_model_id": "stabilityai/stable-diffusion-3.5-medium",
+  "loss_mode": "official_flow",
+  "target": "qv",
+  "rank": 8,
+  "alpha": 16,
+  "topk_blocks": 8,
+  "selected_lora_blocks": [
+    "transformer_blocks.0",
+    "transformer_blocks.1",
+    "transformer_blocks.5",
+    "transformer_blocks.12",
+    "transformer_blocks.13",
+    "transformer_blocks.14",
+    "transformer_blocks.15",
+    "transformer_blocks.17"
+  ],
+  "selected_blocks": [
+    "transformer_blocks.0",
+    "transformer_blocks.1",
+    "transformer_blocks.5",
+    "transformer_blocks.12",
+    "transformer_blocks.13",
+    "transformer_blocks.14",
+    "transformer_blocks.15",
+    "transformer_blocks.17"
+  ],
+  "source": "Frozen reusable placement used by the final DiT4SR experiments."
+}

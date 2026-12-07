@@ -1,7 +1,7 @@
 {
-  "protocol_version": "1.2",
-  "frozen_date": "2026-10-29",
-  "online_policy": "target-gradient compute matching without quality-gated backoff",
+  "protocol_version": "1.3",
+  "frozen_date": "2026-11-01",
+  "online_policy": "fixed placement with target-gradient conservative compute matching",
   "backbone": {
     "model": "acceptee/DiT4SR",
     "variant": "dit4sr_q",
@@ -79,10 +79,10 @@
     "grid_start": 0.02,
     "grid_stop": 0.12,
     "grid_step": 0.0001,
-    "objective": "minimize absolute saved-compute difference to target-specific B8 reference",
-    "tie_break": "lexicographic (absolute relative compute difference, threshold)",
+    "objective": "maximize feasible saved compute without exceeding the target-specific B8 reference",
+    "tie_break": "smaller threshold",
     "dit4sr_min_bypass_count": 2,
-    "dit4sr_max_bypass_count": 12,
+    "dit4sr_max_bypass_count": 8,
     "protected_blocks": [
       18
     ],
@@ -104,7 +104,7 @@
     "requested_equals_executed": true,
     "fallback_blocks": 0,
     "failure_action": "disable bypass",
-    "included_in_online_calibration": false
+    "accounting": "correctness assertions are integrated in execution or developer audits; there is no separate timed safety-check stage"
   },
   "formal_adaptation": {
     "steps": 1000,
@@ -116,39 +116,56 @@
       42,
       43,
       44
-    ]
-  },
-  "measured_examples": {
-    "ucm": {
-      "target_b8_saved_gflops_per_step": 334.64085580799997,
-      "threshold": 0.067,
-      "schedule": [
-        11,
-        8,
-        7,
-        9,
-        6,
-        8
-      ]
-    },
-    "aid": {
-      "target_b8_saved_gflops_per_step": 327.38600755199997,
-      "threshold": 0.0657,
-      "schedule": [
-        11,
-        9,
-        6,
-        7,
-        8,
-        7
-      ]
-    }
+    ],
+    "residual_execution": "single_pass"
   },
   "timing_boundaries": {
     "offline_discovery": "reported once per backbone",
-    "online_recalibration": "target gradient probe + target reference construction + CPU threshold scan + final mask generation; excludes independent safety precheck",
-    "formal_adaptation": "reported separately",
-    "evaluation": "excluded from online recalibration",
-    "safety_precheck": "independent audit, excluded from online recalibration"
+    "target_calibration": "target gradient probe + target reference construction + CPU threshold scan + final mask generation",
+    "training": "1,000 synchronized adaptation updates; calibration and evaluation excluded",
+    "postcal_ready": "adaptation + adapter saving + reload",
+    "cold_ready": "target calibration + post-calibration update-to-ready; no separate check stage",
+    "evaluation": "reported separately"
+  },
+  "offline_development_data": {
+    "dataset": "UCM",
+    "split": "1,680-image adaptation training split",
+    "evaluation_images_used": false,
+    "use": "select K=8 placement and the reference bypass ratio; both are then frozen for compatible targets"
+  },
+  "final_target_policies": {
+    "ucm": {
+      "threshold": 0.0635,
+      "schedule": [
+        8,
+        4,
+        6,
+        6,
+        5,
+        6
+      ]
+    },
+    "aid": {
+      "threshold": 0.0632,
+      "schedule": [
+        8,
+        8,
+        5,
+        4,
+        6,
+        6
+      ]
+    },
+    "nwpu": {
+      "threshold": 0.0634,
+      "schedule": [
+        8,
+        5,
+        5,
+        5,
+        5,
+        6
+      ]
+    }
   }
 }

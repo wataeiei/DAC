@@ -3,10 +3,15 @@
 This document maps the final paper measurements to the checked-in code. It
 does not redistribute datasets or pretrained weights.
 
+For a clean clone, begin with [`docs/REPRODUCTION_GUIDE.md`](docs/REPRODUCTION_GUIDE.md).
+It provides the editable path configuration, environment checker, quick run,
+formal three-seed commands, expected values, and troubleshooting. The commands
+below are the lower-level experiment map.
+
 ## 1. Prepare target splits
 
-- UCM: `build_ucmerced_split_manifest.py`
-- AID: use the fixed 1,680/420/420 split consumed by the launch scripts
+- UCM: `prepare_ucmerced_split.py` and `build_ucmerced_split_manifest.py`
+- AID: `build_aid_2100_split.py` with the fixed 1,680/420/420 protocol
 - NWPU: `build_nwpu2520_split.py`, `build_nwpu_balanced45_train.py`, and
   `build_policy_monitor_split.py`
 - DOTA: `prepare_dota_pilot.py` and `prepare_dota_formal_v1_eval_views.py`
@@ -19,14 +24,15 @@ requests otherwise.
 
 The reusable primitives are:
 
-1. `profile_hf_dit4sr_grad.py` probes block importance at the configured noise
-   anchors.
-2. `build_threshold_bypass_candidates.py` and
-   `select_threshold_bypass_final.py` construct the count- and compute-limited
-   policy.
-3. `run_cross_target_global_threshold_calibration.py` and
-   `run_dac_calibration_ledger.py` reproduce the target calibration and its
-   timing/energy ledger.
+1. `scripts/reproduce.py calibrate --probe` runs the six target-training probes.
+2. `scripts/calibrate_policy.py` applies the final conservative fixed-placement
+   rule: no clipping or padding, at most B_ref blocks at every anchor, saved
+   compute no greater than the target B8 reference, and nonconstant counts.
+3. `run_dac_calibration_ledger.py` measures the calibration timing/energy ledger.
+
+`run_cross_target_global_threshold_calibration.py` and
+`configs/dit4sr/cross_target_calibration_protocol.json` record an earlier,
+pre-conservative experiment and are not the final paper policy.
 
 The final DiT4SR launchers are `run_final_singlepass_main.py`,
 `run_ucm_global_threshold_multiseed.py`, and
