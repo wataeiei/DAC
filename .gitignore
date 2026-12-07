@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Local data, weights, caches, and experiment products
+data/
+outputs/
+checkpoints/
+weights/
+adapters/
+.cache/
+wandb/
+logs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.engine
+*.npz
+*.npy
+
+# Device traces and generated media
+*.trace.json
+*.nsys-rep
+*.qdrep
+*.sqlite
+paper_results/**/*.pdf
+paper_results/**/*.png
+paper_results/**/*.svg
+paper_results/**/*.jpg
+
+# Temporary files
+*.tmp
+*.bak
+*~
+

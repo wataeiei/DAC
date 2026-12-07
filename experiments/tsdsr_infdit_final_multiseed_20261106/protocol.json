@@ -1,0 +1,42 @@
+{
+  "experiment": "TSD-SR and Inf-DiT full three-seed validation of frozen policy v1.3",
+  "seeds": [42, 43, 44],
+  "training_steps": 1000,
+  "methods": ["All-LoRA", "Ours"],
+  "common": {
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "learning_rate": 1e-5,
+    "batch_size": 1,
+    "noise_anchors": [0.05, 0.2, 0.4, 0.6, 0.8, 0.95],
+    "ours_policy": "FROZEN_STRATEGY_PROTOCOL_V1_3_ZH.md",
+    "threshold_grid": {"start": 0.02, "stop": 0.12, "step": 0.0001},
+    "mask_rules": [
+      "no clipping or padding",
+      "each anchor count does not exceed B_ref",
+      "selected saved compute does not exceed the reference",
+      "constant-count schedules are rejected"
+    ]
+  },
+  "TSD-SR": {
+    "dataset": "AID train1680/validation420",
+    "num_transformer_blocks": 24,
+    "adapter_blocks": 8,
+    "reference_bypass_blocks": 8,
+    "global_threshold": 0.0604,
+    "bypass_counts": [8, 8, 8, 7, 8, 8],
+    "cost_source": "measured block_backward_costs.csv",
+    "precision": "FP16",
+    "evaluation": "official AdaIN color correction"
+  },
+  "Inf-DiT": {
+    "dataset": "UCM train1680/evaluation419",
+    "num_transformer_blocks": 28,
+    "adapter_blocks": 9,
+    "reference_bypass_blocks": 10,
+    "global_threshold": 0.0519,
+    "bypass_counts": [10, 8, 10, 10, 8, 9],
+    "cost_source": "equal analytical cost for architecturally homogeneous blocks",
+    "precision": "BF16"
+  }
+}

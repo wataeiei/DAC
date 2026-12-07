@@ -1,0 +1,34 @@
+{
+  "threshold": 0.0635,
+  "counts": [
+    8,
+    4,
+    6,
+    6,
+    5,
+    6
+  ],
+  "anchor_mean": 5.833333333333333,
+  "reference_saved_gflops": 334.64085580799997,
+  "selected_saved_gflops": 247.031820656,
+  "difference_pct": -26.18001766116257,
+  "audit": [
+    {
+      "seed": 42,
+      "verified_steps": 1000,
+      "sha256": "a3cc45f89be76561a1e75732f864fb2b0375c582d17143f3d5b9ecc46cc5899f"
+    },
+    {
+      "seed": 43,
+      "verified_steps": 1000,
+      "sha256": "7d1188fe46dd854a64b653f018a8188cc582d8c9a3584b0286a39bd4d1e9c8b7"
+    },
+    {
+      "seed": 44,
+      "verified_steps": 1000,
+      "sha256": "3f9f6c1b29ccc13413ac54b31f5db641d1830b9b17b938d434a30e44fbcd048e"
+    }
+  ],
+  "scores_source": "./outputs/cross_target_global_threshold_calibration/ucm_global_threshold/probe/lora_importance_evolution.csv",
+  "scores_sha256": "6859833ca09460de5ea813ad1b22a976846ea604b87609d8d2877e5e0e7ceed4"
+}

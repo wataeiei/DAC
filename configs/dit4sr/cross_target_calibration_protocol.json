@@ -1,0 +1,78 @@
+{
+  "method": "global threshold only",
+  "placement": "UCM-selected Top-8 retained across datasets",
+  "noise_anchors": [
+    0.05,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.95
+  ],
+  "calibrations": [
+    {
+      "target": "UCM",
+      "retained_k": "8",
+      "chosen_threshold": "0.067",
+      "bypass_schedule": "0.05:11|0.2:8|0.4:7|0.6:9|0.8:6|0.95:8",
+      "recalibration_wall_s": "47.15309359898674",
+      "gpu_soc_energy_wh": "0.10622189115351253",
+      "difference_vs_static_b8_pct": "2.2639899882239245",
+      "train_dir": "data/ucmerced/train_hr"
+    },
+    {
+      "target": "AID",
+      "retained_k": "8",
+      "chosen_threshold": "0.0657",
+      "bypass_schedule": "0.05:11|0.2:9|0.4:6|0.6:7|0.8:8|0.95:7",
+      "recalibration_wall_s": "47.38445640000282",
+      "gpu_soc_energy_wh": "0.10784942319668807",
+      "difference_vs_static_b8_pct": "2.220446049250313e-14",
+      "train_dir": "data/aid2520/train_hr"
+    },
+    {
+      "target": "NWPU-RESISC45",
+      "retained_k": "8",
+      "chosen_threshold": "0.0657",
+      "bypass_schedule": "0.05:11|0.2:10|0.4:7|0.6:8|0.8:6|0.95:6",
+      "recalibration_wall_s": "46.95315446599852",
+      "gpu_soc_energy_wh": "0.10631767871276485",
+      "difference_vs_static_b8_pct": "-1.1267251791126531",
+      "train_dir": "data/nwpu_resisc45_main/train1680_balanced45_hr"
+    }
+  ],
+  "nwpu_training_manifest": "data/nwpu_resisc45_main/classifier1680_manifest.csv",
+  "nwpu_training_images": 1680,
+  "nwpu_training_classes": 45,
+  "nwpu_test_manifest": "data/nwpu_resisc45_main/test420_manifest.csv",
+  "nwpu_test_images": 420,
+  "pixel_sha256_overlap": 0,
+  "training_summary": {
+    "method": "Ours-global-threshold",
+    "n_seeds": 3,
+    "training_images": 1680,
+    "training_classes": 45,
+    "train_step_time_s_mean": 519.8869120836413,
+    "train_step_time_s_sample_std": 6.785172314552454,
+    "experiment_time_s_mean": 880.3152670343212,
+    "experiment_time_s_sample_std": 16.263752325271348,
+    "measured_wall_s_mean": 895.2656100053476,
+    "measured_wall_s_sample_std": 16.420851735833875,
+    "gpu_soc_energy_wh_mean": 3.981326409022253,
+    "gpu_soc_energy_wh_sample_std": 0.025629059403589585,
+    "peak_cuda_mem_mb_mean": 6804.748860677083,
+    "peak_cuda_mem_mb_sample_std": 0.533693267642187,
+    "adapter_size_mb_mean": 6.793042182922363,
+    "adapter_size_mb_sample_std": 0.0,
+    "mean_executed_bypass_mean": 8.033666666666667,
+    "mean_executed_bypass_sample_std": 0.02302896726588754,
+    "requested_equals_executed_all": true,
+    "total_fallback_blocks": 0,
+    "max_forward_abs_diff": 0.0,
+    "schedule": "0.05:11|0.2:10|0.4:7|0.6:8|0.8:6|0.95:6"
+  },
+  "deprecated": [
+    "UCM schedule {2,2,2,2,8,4} is not the final global-threshold method",
+    "NWPU three-class-prefix training results are invalid for final reporting"
+  ]
+}

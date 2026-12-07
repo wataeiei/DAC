@@ -1,0 +1,6 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{aid_device_benefit_compact.pdf}
+\caption{On-device mechanism measurements on AID. (a) Synchronized per-step wall time, with forward/loss and backward measured by CUDA events. Other is the residual wall time after subtracting these two stages; it includes clipping, optimizer updates, and remaining execution overhead. Results combine forward- and reverse-order runs with 20 repeats per noise anchor, weighted by the recorded training-anchor frequencies. Native-K8 reduces step time by 23.07\% relative to All-LoRA; Controller-B0 adds 1.99~ms. Ours reduces backward time by 22.93\% relative to Controller-B0, and overall step time by 30.98\% relative to All-LoRA. (b) PyTorch operator-call counts relative to Controller-B0 at $\sigma=0.05$ with eight bypassed blocks: AddmmBackward0, 510 to 338; GELU backward, 47 to 31; aten::mm, 1028 to 856. These are operator events, not GPU-kernel counts. Ours has zero recorded fallback and zero numerical forward difference; peak allocated CUDA memory decreases from 7327.9 to 6776.6~MiB.}
+\label{fig:aid_device_benefit}
+\end{figure}

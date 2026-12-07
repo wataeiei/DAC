@@ -1,0 +1,14 @@
+[
+  {
+    "path": "data/aid2520/train_manifest.csv",
+    "exists": true,
+    "sha256": "bfa754b8b75eead29b10a07233767ac982fc11c60809cd14159d49ae93858645",
+    "rows": 1680
+  },
+  {
+    "path": "data/aid2520/val_eval_manifest.csv",
+    "exists": true,
+    "sha256": "dd89a718f7467e847b4663bbd1294d03ff6efed1fadfddc2b66370d5365cc6ad",
+    "rows": 420
+  }
+]

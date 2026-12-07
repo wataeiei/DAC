@@ -1,0 +1,67 @@
+{
+  "version": "v1.3",
+  "num_blocks": 28,
+  "k": 9,
+  "lora_blocks": [
+    "transformer.layers.0",
+    "transformer.layers.8",
+    "transformer.layers.1",
+    "transformer.layers.6",
+    "transformer.layers.7",
+    "transformer.layers.11",
+    "transformer.layers.4",
+    "transformer.layers.5",
+    "transformer.layers.12"
+  ],
+  "eligible_blocks": [
+    "transformer.layers.2",
+    "transformer.layers.3",
+    "transformer.layers.9",
+    "transformer.layers.10",
+    "transformer.layers.13",
+    "transformer.layers.14",
+    "transformer.layers.15",
+    "transformer.layers.16",
+    "transformer.layers.17",
+    "transformer.layers.18",
+    "transformer.layers.19",
+    "transformer.layers.20",
+    "transformer.layers.21",
+    "transformer.layers.22",
+    "transformer.layers.23",
+    "transformer.layers.24",
+    "transformer.layers.25",
+    "transformer.layers.26",
+    "transformer.layers.27"
+  ],
+  "protected_blocks": [],
+  "b_ref_ratio": 0.5,
+  "b_ref": 10,
+  "threshold": 0.0519,
+  "schedule": [
+    10,
+    8,
+    10,
+    10,
+    8,
+    9
+  ],
+  "reference_saved_cost": 10.0,
+  "selected_saved_cost": 9.166666666666666,
+  "cost_source": "equal per-block analytical cost (homogeneous Transformer blocks)",
+  "noise_anchors": [
+    0.05,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.95
+  ],
+  "rules": [
+    "no mask clipping",
+    "no mask padding",
+    "per-anchor count <= B_ref",
+    "selected cost <= target reference",
+    "nonconstant bypass counts"
+  ]
+}

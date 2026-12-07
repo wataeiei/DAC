@@ -1,0 +1,242 @@
+{
+  "status": "clean order-balanced CUDA measurement",
+  "device": "Orin",
+  "dataset": "AID train1680",
+  "batch": "one fixed training image, batch size 1",
+  "methods": {
+    "Ours": {
+      "run_dir": "outputs/aid_adapt_to_ready_continuous_singlepass_20261102/seed42/ours/train",
+      "selected_lora_blocks": [
+        "transformer_blocks.0",
+        "transformer_blocks.1",
+        "transformer_blocks.5",
+        "transformer_blocks.12",
+        "transformer_blocks.13",
+        "transformer_blocks.14",
+        "transformer_blocks.15",
+        "transformer_blocks.17"
+      ],
+      "controller_wrapped_blocks": [
+        "transformer_blocks.10",
+        "transformer_blocks.11",
+        "transformer_blocks.16",
+        "transformer_blocks.19",
+        "transformer_blocks.2",
+        "transformer_blocks.20",
+        "transformer_blocks.21",
+        "transformer_blocks.22",
+        "transformer_blocks.23",
+        "transformer_blocks.3",
+        "transformer_blocks.4",
+        "transformer_blocks.6",
+        "transformer_blocks.7",
+        "transformer_blocks.8",
+        "transformer_blocks.9"
+      ],
+      "adapter_size_mib": 6.793042182922363
+    },
+    "Controller-B0": {
+      "run_dir": "outputs/dit4sr_aid_ablation_singlepass_20261102/train/controller_b0/seed42",
+      "selected_lora_blocks": [
+        "transformer_blocks.0",
+        "transformer_blocks.1",
+        "transformer_blocks.5",
+        "transformer_blocks.12",
+        "transformer_blocks.13",
+        "transformer_blocks.14",
+        "transformer_blocks.15",
+        "transformer_blocks.17"
+      ],
+      "controller_wrapped_blocks": [
+        "transformer_blocks.10",
+        "transformer_blocks.11",
+        "transformer_blocks.16",
+        "transformer_blocks.19",
+        "transformer_blocks.2",
+        "transformer_blocks.20",
+        "transformer_blocks.21",
+        "transformer_blocks.22",
+        "transformer_blocks.23",
+        "transformer_blocks.3",
+        "transformer_blocks.4",
+        "transformer_blocks.6",
+        "transformer_blocks.7",
+        "transformer_blocks.8",
+        "transformer_blocks.9"
+      ],
+      "adapter_size_mib": 6.793042182922363
+    },
+    "Native-K8": {
+      "run_dir": "outputs/dit4sr_aid_ablation_singlepass_20261102/train/grad_top8_native_k8/seed42",
+      "selected_lora_blocks": [
+        "transformer_blocks.0",
+        "transformer_blocks.1",
+        "transformer_blocks.5",
+        "transformer_blocks.12",
+        "transformer_blocks.13",
+        "transformer_blocks.14",
+        "transformer_blocks.15",
+        "transformer_blocks.17"
+      ],
+      "controller_wrapped_blocks": [],
+      "adapter_size_mib": 6.793042182922363
+    },
+    "All-LoRA": {
+      "run_dir": "outputs/aid_adapt_to_ready_continuous_singlepass_20261102/seed42/all_lora/train",
+      "selected_lora_blocks": [
+        "transformer_blocks.0",
+        "transformer_blocks.1",
+        "transformer_blocks.2",
+        "transformer_blocks.3",
+        "transformer_blocks.4",
+        "transformer_blocks.5",
+        "transformer_blocks.6",
+        "transformer_blocks.7",
+        "transformer_blocks.8",
+        "transformer_blocks.9",
+        "transformer_blocks.10",
+        "transformer_blocks.11",
+        "transformer_blocks.12",
+        "transformer_blocks.13",
+        "transformer_blocks.14",
+        "transformer_blocks.15",
+        "transformer_blocks.16",
+        "transformer_blocks.17",
+        "transformer_blocks.18",
+        "transformer_blocks.19",
+        "transformer_blocks.20",
+        "transformer_blocks.21",
+        "transformer_blocks.22",
+        "transformer_blocks.23"
+      ],
+      "controller_wrapped_blocks": [],
+      "adapter_size_mib": 20.94416904449463
+    }
+  },
+  "noise_anchor_weighting": [
+    {
+      "noise_ratio": 0.05,
+      "weight": 166,
+      "modal_occurrences": 166,
+      "skip_blocks": [
+        "transformer_blocks.6",
+        "transformer_blocks.9",
+        "transformer_blocks.10",
+        "transformer_blocks.11",
+        "transformer_blocks.16",
+        "transformer_blocks.20",
+        "transformer_blocks.21",
+        "transformer_blocks.23"
+      ]
+    },
+    {
+      "noise_ratio": 0.2,
+      "weight": 172,
+      "modal_occurrences": 172,
+      "skip_blocks": [
+        "transformer_blocks.2",
+        "transformer_blocks.6",
+        "transformer_blocks.9",
+        "transformer_blocks.10",
+        "transformer_blocks.11",
+        "transformer_blocks.20",
+        "transformer_blocks.22",
+        "transformer_blocks.23"
+      ]
+    },
+    {
+      "noise_ratio": 0.4,
+      "weight": 162,
+      "modal_occurrences": 162,
+      "skip_blocks": [
+        "transformer_blocks.2",
+        "transformer_blocks.6",
+        "transformer_blocks.7",
+        "transformer_blocks.22",
+        "transformer_blocks.23"
+      ]
+    },
+    {
+      "noise_ratio": 0.6,
+      "weight": 165,
+      "modal_occurrences": 165,
+      "skip_blocks": [
+        "transformer_blocks.2",
+        "transformer_blocks.3",
+        "transformer_blocks.6",
+        "transformer_blocks.23"
+      ]
+    },
+    {
+      "noise_ratio": 0.8,
+      "weight": 161,
+      "modal_occurrences": 161,
+      "skip_blocks": [
+        "transformer_blocks.2",
+        "transformer_blocks.3",
+        "transformer_blocks.6",
+        "transformer_blocks.7",
+        "transformer_blocks.9",
+        "transformer_blocks.11"
+      ]
+    },
+    {
+      "noise_ratio": 0.95,
+      "weight": 174,
+      "modal_occurrences": 174,
+      "skip_blocks": [
+        "transformer_blocks.2",
+        "transformer_blocks.3",
+        "transformer_blocks.11",
+        "transformer_blocks.16",
+        "transformer_blocks.20",
+        "transformer_blocks.21"
+      ]
+    }
+  ],
+  "warmup_per_method_anchor": 3,
+  "measured_repeats_per_method_anchor": 10,
+  "measurement_order": [
+    "Ours",
+    "Controller-B0",
+    "Native-K8",
+    "All-LoRA"
+  ],
+  "trace_noise_anchor": 0.05,
+  "operator_traces": {
+    "Ours": "paper_results/aid_device_benefit_20261105_pass_reverse/operator_traces/ours_sigma0.05.json",
+    "Controller-B0": "paper_results/aid_device_benefit_20261105_pass_reverse/operator_traces/controller_b0_sigma0.05.json"
+  },
+  "timing_definition": {
+    "synchronized_step_wall_ms": "Host wall time after a pre-step and post-step CUDA synchronization; includes controller setup and Python launch overhead.",
+    "cuda_components": "CUDA-event durations for forward/loss, backward, gradient clipping, and optimizer update.",
+    "controller_cpu_ms": "Host time for cached-mask configuration and controller mode selection."
+  },
+  "trace_note": "PyTorch profiler traces are diagnostic and excluded from non-profiled timing statistics.",
+  "measurement_passes": [
+    {
+      "name": "forward",
+      "directory": "paper_results/aid_device_benefit_20261105_pass_forward",
+      "order": [
+        "All-LoRA",
+        "Native-K8",
+        "Controller-B0",
+        "Ours"
+      ]
+    },
+    {
+      "name": "reverse",
+      "directory": "paper_results/aid_device_benefit_20261105_pass_reverse",
+      "order": [
+        "Ours",
+        "Controller-B0",
+        "Native-K8",
+        "All-LoRA"
+      ]
+    }
+  ],
+  "warmup_per_method_anchor_per_pass": 3,
+  "measured_repeats_per_method_anchor_per_pass": 10,
+  "measured_repeats_per_method_anchor_combined": 20,
+  "contamination_control": "Both passes started only after the prior GPU audit exited; a 120-s cool-down preceded the forward pass and 60 s separated the two passes."
+}

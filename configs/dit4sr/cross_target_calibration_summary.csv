@@ -1,0 +1,4 @@
+target,retained_k,chosen_threshold,bypass_schedule,recalibration_wall_s,gpu_soc_energy_wh,difference_vs_static_b8_pct,train_dir
+UCM,8,0.067,0.05:11|0.2:8|0.4:7|0.6:9|0.8:6|0.95:8,47.15309359898674,0.10622189115351253,2.2639899882239245,data/ucmerced/train_hr
+AID,8,0.0657,0.05:11|0.2:9|0.4:6|0.6:7|0.8:8|0.95:7,47.38445640000282,0.10784942319668807,2.220446049250313e-14,data/aid2520/train_hr
+NWPU-RESISC45,8,0.0657,0.05:11|0.2:10|0.4:7|0.6:8|0.8:6|0.95:6,46.95315446599852,0.10631767871276485,-1.1267251791126531,data/nwpu_resisc45_main/train1680_balanced45_hr

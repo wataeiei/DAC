@@ -1,0 +1,154 @@
+{
+  "protocol_version": "1.2",
+  "frozen_date": "2026-10-29",
+  "online_policy": "target-gradient compute matching without quality-gated backoff",
+  "backbone": {
+    "model": "acceptee/DiT4SR",
+    "variant": "dit4sr_q",
+    "num_blocks": 24,
+    "objective": "official_flow"
+  },
+  "lora": {
+    "targets": [
+      "q",
+      "v"
+    ],
+    "rank": 8,
+    "alpha": 16,
+    "candidate_block_ratios": [
+      0.125,
+      0.20833333333333334,
+      0.3333333333333333
+    ],
+    "frozen_ratio": 0.3333333333333333,
+    "frozen_k": 8,
+    "frozen_locations": [
+      0,
+      1,
+      5,
+      12,
+      13,
+      14,
+      15,
+      17
+    ]
+  },
+  "offline_bypass_budget": {
+    "candidate_frozen_block_ratios": [
+      0.375,
+      0.5,
+      0.75,
+      0.9375,
+      1.0
+    ],
+    "selected_ratio": 0.5,
+    "dit4sr_reference_count": 8,
+    "meaning": "half of frozen backbone blocks",
+    "transfer_absolute_compute": false,
+    "selection_basis": "empirical quality-efficiency trade-off; no claimed predeclared quality boundary",
+    "effective_candidate_counts": [
+      6,
+      8,
+      12,
+      15
+    ]
+  },
+  "probe": {
+    "noise_anchors": [
+      0.05,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      0.95
+    ],
+    "noise_weighting": "uniform",
+    "batches_per_anchor": 5,
+    "batch_size": 1,
+    "profile_seed": 2026,
+    "data_source": "target training pool only",
+    "score_normalization": "per-noise share over eligible frozen blocks"
+  },
+  "target_specific_reference": {
+    "reconstruct_for_each_target": true,
+    "reference_count_rule": "min(|E|, round(0.5 * (N-K)))",
+    "reference_masks": "lowest-importance eligible blocks at each noise anchor",
+    "reference_compute": "uniform-noise average saved GFLOPs of target-specific fixed-count masks"
+  },
+  "threshold": {
+    "grid_start": 0.02,
+    "grid_stop": 0.12,
+    "grid_step": 0.0001,
+    "objective": "minimize absolute saved-compute difference to target-specific B8 reference",
+    "tie_break": "lexicographic (absolute relative compute difference, threshold)",
+    "dit4sr_min_bypass_count": 2,
+    "dit4sr_max_bypass_count": 12,
+    "protected_blocks": [
+      18
+    ],
+    "protect_all_lora_blocks": true,
+    "under_minimum_action": "empty mask, never pad",
+    "exclude_constant_count_schedules": true,
+    "comparison_tolerance": 1e-15
+  },
+  "online_quality_selection": {
+    "fit_monitor_split_required": false,
+    "retained_gain_gate_required": false,
+    "quality_backoff_required": false,
+    "validation_and_test_use": "final reporting only",
+    "deployment_validation_gate": false
+  },
+  "safety": {
+    "exact_forward": true,
+    "finite_loss": true,
+    "requested_equals_executed": true,
+    "fallback_blocks": 0,
+    "failure_action": "disable bypass",
+    "included_in_online_calibration": false
+  },
+  "formal_adaptation": {
+    "steps": 1000,
+    "batch_size": 1,
+    "dtype": "bf16",
+    "optimizer": "AdamW",
+    "learning_rate": 1e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "measured_examples": {
+    "ucm": {
+      "target_b8_saved_gflops_per_step": 334.64085580799997,
+      "threshold": 0.067,
+      "schedule": [
+        11,
+        8,
+        7,
+        9,
+        6,
+        8
+      ]
+    },
+    "aid": {
+      "target_b8_saved_gflops_per_step": 327.38600755199997,
+      "threshold": 0.0657,
+      "schedule": [
+        11,
+        9,
+        6,
+        7,
+        8,
+        7
+      ]
+    }
+  },
+  "timing_boundaries": {
+    "offline_discovery": "reported once per backbone",
+    "online_recalibration": "target gradient probe + target reference construction + CPU threshold scan + final mask generation; excludes independent safety precheck",
+    "formal_adaptation": "reported separately",
+    "evaluation": "excluded from online recalibration",
+    "safety_precheck": "independent audit, excluded from online recalibration"
+  }
+}

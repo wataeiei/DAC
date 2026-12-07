@@ -1,0 +1,367 @@
+{
+  "protocol": "DOTA Formal v1 reconstructed current-server split",
+  "split_reconstruction_note": "The original other-server split builder was unavailable. The current-server split follows the frozen counts, parent isolation, target classes, crop rules, and seed; size strata were reconstructed with per-class target-area tertiles and therefore are not claimed byte-identical to the other-server split.",
+  "main_results": {
+    "protocol": "DOTA Formal v1 reconstructed current-server split",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "detector": {
+      "best_monitor_epoch": 92,
+      "best_monitor_map50_95": 0.38532
+    },
+    "deterministic": {
+      "HR": {
+        "overall_map50_95": 0.3224216149638282,
+        "overall_map50": 0.4460141731383257,
+        "target_map50_95": 0.7072305054520934,
+        "plane_ap50_95": 0.7133904230199594,
+        "ship_ap50_95": 0.7396602751648581,
+        "small_vehicle_ap50_95": 0.6686408181714627,
+        "precision": 0.727206890589607,
+        "recall": 0.42684588062692946
+      },
+      "Bicubic": {
+        "psnr": 26.00615134974477,
+        "ssim": 0.7396714849131448,
+        "lpips": 0.3974147566815927,
+        "musiq": 22.821584479014078,
+        "maniqa": 0.21591732571167604,
+        "clipiqa": 0.40067789859714964,
+        "liqe": 1.0101772282804762,
+        "overall_map50_95": 0.21968879468708324,
+        "overall_map50": 0.34111337021853455,
+        "target_map50_95": 0.5492302209183396,
+        "plane_ap50_95": 0.5518581140621353,
+        "ship_ap50_95": 0.5551950712094119,
+        "small_vehicle_ap50_95": 0.5406374774834716,
+        "precision": 0.7028367999615281,
+        "recall": 0.33393494288894465
+      },
+      "Base-DiT4SR": {
+        "psnr": 21.868359111120235,
+        "ssim": 0.6117960706353187,
+        "lpips": 0.31015121777142796,
+        "musiq": 46.837286022731234,
+        "maniqa": 0.3218150008292425,
+        "clipiqa": 0.3917872302943752,
+        "liqe": 2.0517661228066397,
+        "overall_map50_95": 0.23620189874829606,
+        "overall_map50": 0.3746339528238576,
+        "target_map50_95": 0.5243346173851382,
+        "plane_ap50_95": 0.5366397223649267,
+        "ship_ap50_95": 0.572303155985978,
+        "small_vehicle_ap50_95": 0.4640609738045097,
+        "precision": 0.6698530996864398,
+        "recall": 0.357268053207796
+      }
+    },
+    "adapted": {
+      "All-LoRA": {
+        "psnr": {
+          "mean": 24.786770884363523,
+          "sample_std": 0.04227655866400095
+        },
+        "ssim": {
+          "mean": 0.7204364656455933,
+          "sample_std": 0.0007380951367398988
+        },
+        "inference_time_s": {
+          "mean": 6.1316294132412175,
+          "sample_std": 0.013176143202474894
+        },
+        "lpips": {
+          "mean": 0.22680902166203373,
+          "sample_std": 0.0037649630454633268
+        },
+        "musiq": {
+          "mean": 35.82518145773146,
+          "sample_std": 1.1414429884723014
+        },
+        "maniqa": {
+          "mean": 0.22868319837642567,
+          "sample_std": 0.00989338638585841
+        },
+        "clipiqa": {
+          "mean": 0.3614342629850384,
+          "sample_std": 0.012375347543797332
+        },
+        "liqe": {
+          "mean": 1.696091361840566,
+          "sample_std": 0.08608640863921
+        },
+        "overall_map50_95": {
+          "mean": 0.27912177560185375,
+          "sample_std": 0.0016074823459233788
+        },
+        "overall_map50": {
+          "mean": 0.40967028871400607,
+          "sample_std": 0.0016493127187412894
+        },
+        "target_map50_95": {
+          "mean": 0.6041068440118297,
+          "sample_std": 0.0011904573287411554
+        },
+        "plane_ap50_95": {
+          "mean": 0.5972490161521544,
+          "sample_std": 0.0011276743132905046
+        },
+        "ship_ap50_95": {
+          "mean": 0.6528553596600427,
+          "sample_std": 0.002236634719365217
+        },
+        "small_vehicle_ap50_95": {
+          "mean": 0.5622161562232918,
+          "sample_std": 0.0010928035483142385
+        },
+        "precision": {
+          "mean": 0.706205736393568,
+          "sample_std": 0.001580974263542179
+        },
+        "recall": {
+          "mean": 0.39407515182354313,
+          "sample_std": 0.006385386390721916
+        },
+        "adaptation_time_s": {
+          "mean": 911.5184283546793,
+          "sample_std": 23.105933059671482
+        },
+        "peak_cuda_mem_mb": {
+          "mean": 7334.193196614583,
+          "sample_std": 10.644895588183726
+        },
+        "adapter_mib": {
+          "mean": 20.94416904449463,
+          "sample_std": 0.0
+        }
+      },
+      "Ours": {
+        "psnr": {
+          "mean": 24.192521453210944,
+          "sample_std": 0.026404185471313034
+        },
+        "ssim": {
+          "mean": 0.6984592492145205,
+          "sample_std": 0.0021343051087074224
+        },
+        "inference_time_s": {
+          "mean": 4.86501935433406,
+          "sample_std": 0.0012859869028315994
+        },
+        "lpips": {
+          "mean": 0.23584684313881019,
+          "sample_std": 0.001403770785002448
+        },
+        "musiq": {
+          "mean": 37.63471592721485,
+          "sample_std": 0.02236240824241639
+        },
+        "maniqa": {
+          "mean": 0.23681047087505697,
+          "sample_std": 0.0007340488760019993
+        },
+        "clipiqa": {
+          "mean": 0.4399891166519078,
+          "sample_std": 0.0043448999820083255
+        },
+        "liqe": {
+          "mean": 1.9046650413482908,
+          "sample_std": 0.006185922627557399
+        },
+        "overall_map50_95": {
+          "mean": 0.26389062228269744,
+          "sample_std": 0.0008110183121895958
+        },
+        "overall_map50": {
+          "mean": 0.3915622217657756,
+          "sample_std": 0.0015264388150878542
+        },
+        "target_map50_95": {
+          "mean": 0.5831639668220427,
+          "sample_std": 0.00045369022778489297
+        },
+        "plane_ap50_95": {
+          "mean": 0.5827055539571651,
+          "sample_std": 0.0013234604089708724
+        },
+        "ship_ap50_95": {
+          "mean": 0.6302610064735185,
+          "sample_std": 0.001352070170193709
+        },
+        "small_vehicle_ap50_95": {
+          "mean": 0.5365253400354449,
+          "sample_std": 0.001383600125949332
+        },
+        "precision": {
+          "mean": 0.7065775161022015,
+          "sample_std": 0.00031590090126465246
+        },
+        "recall": {
+          "mean": 0.36624349351819285,
+          "sample_std": 0.0038826149963647827
+        },
+        "adaptation_time_s": {
+          "mean": 630.1385834381994,
+          "sample_std": 9.484592967055585
+        },
+        "peak_cuda_mem_mb": {
+          "mean": 6869.908040364583,
+          "sample_std": 0.028190931112774695
+        },
+        "adapter_mib": {
+          "mean": 6.793042182922363,
+          "sample_std": 0.0
+        }
+      }
+    },
+    "ours_vs_all_lora": {
+      "adaptation_time_reduction_pct": 30.869353395781562,
+      "adapter_reduction_pct": 67.56595036789976,
+      "psnr_delta_db": -0.5942494311525799,
+      "ssim_delta": -0.021977216431072755,
+      "lpips_delta": 0.009037821476776453,
+      "clipiqa_delta": 0.07855485366686943,
+      "overall_map50_95_delta": -0.01523115331915631,
+      "target_map50_95_delta": -0.020942877189786935,
+      "small_vehicle_ap50_95_delta": -0.025690816187846854
+    }
+  },
+  "official_parent_bootstrap": {
+    "metric": "Ours minus All-LoRA Target mAP50-95",
+    "iou": "Ultralytics OBB probabilistic IoU",
+    "resampling_unit": "DOTA validation parent image",
+    "num_parents": 187,
+    "num_resamples": 10000,
+    "seed": 20261104,
+    "all_lora_full_mean": 0.6041068440118296,
+    "ours_full_mean": 0.5831638995891576,
+    "observed_difference": -0.020942944422671972,
+    "bootstrap_mean_difference": -0.02145775454680779,
+    "ci95_percentile": [
+      -0.0295961648924426,
+      -0.014653606621784783
+    ]
+  },
+  "extended_detection": {
+    "All-LoRA": {
+      "target_ap_small50_95": {
+        "mean": 0.44548902138324015,
+        "sample_std": 0.0027797868002547126
+      },
+      "tp": {
+        "mean": 2571.3333333333335,
+        "sample_std": 15.044378795195676
+      },
+      "fp": {
+        "mean": 582.0,
+        "sample_std": 5.0
+      },
+      "fn": {
+        "mean": 1066.6666666666667,
+        "sample_std": 15.044378795195678
+      },
+      "precision": {
+        "mean": 0.8154333571138895,
+        "sample_std": 0.0012075932710760846
+      },
+      "recall": {
+        "mean": 0.7067986072933846,
+        "sample_std": 0.004135343264209929
+      }
+    },
+    "Ours": {
+      "target_ap_small50_95": {
+        "mean": 0.4209754416845293,
+        "sample_std": 0.0007228881097401813
+      },
+      "tp": {
+        "mean": 2431.6666666666665,
+        "sample_std": 13.012814197295423
+      },
+      "fp": {
+        "mean": 537.3333333333334,
+        "sample_std": 3.511884584284246
+      },
+      "fn": {
+        "mean": 1206.3333333333333,
+        "sample_std": 13.012814197295423
+      },
+      "precision": {
+        "mean": 0.8190150090359576,
+        "sample_std": 0.001758390319293541
+      },
+      "recall": {
+        "mean": 0.6684075499358623,
+        "sample_std": 0.0035769142928244895
+      }
+    }
+  },
+  "grad_top8_seed42": {
+    "psnr": 24.33569705928569,
+    "ssim": 0.7011783181911423,
+    "inference_time_s": 4.953680060055783,
+    "adapter_mib": 6.793042182922363
+  },
+  "adapt_to_ready": {
+    "All-LoRA": {
+      "adapt_to_ready_s": {
+        "mean": 953.3498518676497,
+        "sample_std": 21.256533023087275
+      },
+      "gpu_soc_energy_wh": {
+        "mean": 3.1159850630715824,
+        "sample_std": 0.0035789201643660917
+      },
+      "peak_process_cuda_mem_mib": {
+        "mean": 7328.04736328125,
+        "sample_std": 0.0
+      },
+      "adapter_size_mib": {
+        "mean": 20.94416904449463,
+        "sample_std": 0.0
+      },
+      "train_compute_s": {
+        "mean": 914.7466376017159,
+        "sample_std": 18.57364429283164
+      },
+      "reload_to_ready_s": {
+        "mean": 14.098150873013461,
+        "sample_std": 0.21787268771563223
+      }
+    },
+    "Ours": {
+      "adapt_to_ready_s": {
+        "mean": 671.051473280997,
+        "sample_std": 3.8626174001867635
+      },
+      "gpu_soc_energy_wh": {
+        "mean": 2.6280954919794923,
+        "sample_std": 0.0013553540282190476
+      },
+      "peak_process_cuda_mem_mib": {
+        "mean": 6869.908040364583,
+        "sample_std": 0.028190931112774695
+      },
+      "adapter_size_mib": {
+        "mean": 6.793042182922363,
+        "sample_std": 0.0
+      },
+      "train_compute_s": {
+        "mean": 633.5365756572768,
+        "sample_std": 3.8918563165015687
+      },
+      "reload_to_ready_s": {
+        "mean": 14.164739821998714,
+        "sample_std": 0.1154238525837942
+      }
+    }
+  },
+  "ours_vs_all_lora_cost": {
+    "adapt_to_ready_time_reduction_pct": 29.611204956251804,
+    "gpu_soc_energy_reduction_pct": 15.657635104680278,
+    "peak_cuda_memory_reduction_pct": 6.2518608328362095,
+    "adapter_size_reduction_pct": 67.56595036789976
+  }
+}

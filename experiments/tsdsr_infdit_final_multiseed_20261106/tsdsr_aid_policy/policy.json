@@ -1,0 +1,63 @@
+{
+  "version": "v1.3",
+  "num_blocks": 24,
+  "k": 8,
+  "lora_blocks": [
+    "transformer_blocks.22",
+    "transformer_blocks.10",
+    "transformer_blocks.12",
+    "transformer_blocks.0",
+    "transformer_blocks.7",
+    "transformer_blocks.9",
+    "transformer_blocks.8",
+    "transformer_blocks.6"
+  ],
+  "eligible_blocks": [
+    "transformer_blocks.1",
+    "transformer_blocks.2",
+    "transformer_blocks.3",
+    "transformer_blocks.4",
+    "transformer_blocks.5",
+    "transformer_blocks.11",
+    "transformer_blocks.13",
+    "transformer_blocks.14",
+    "transformer_blocks.15",
+    "transformer_blocks.16",
+    "transformer_blocks.17",
+    "transformer_blocks.18",
+    "transformer_blocks.19",
+    "transformer_blocks.20",
+    "transformer_blocks.21",
+    "transformer_blocks.23"
+  ],
+  "protected_blocks": [],
+  "b_ref_ratio": 0.5,
+  "b_ref": 8,
+  "threshold": 0.0604,
+  "schedule": [
+    8,
+    8,
+    8,
+    7,
+    8,
+    8
+  ],
+  "reference_saved_cost": 277.8826260479982,
+  "selected_saved_cost": 272.09340467199826,
+  "cost_source": "${TSD_SR_ROOT}/outputs/tsdsr_aid2520_allblock_cost_profile_v2/block_backward_costs.csv",
+  "noise_anchors": [
+    0.05,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.95
+  ],
+  "rules": [
+    "no mask clipping",
+    "no mask padding",
+    "per-anchor count <= B_ref",
+    "selected cost <= target reference",
+    "nonconstant bypass counts"
+  ]
+}

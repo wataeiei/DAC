@@ -1,0 +1,6 @@
+{
+  "base_trainer": "./train_hf_dit4sr_all_lora_importance.py",
+  "sha256": "944f1e3682b4eb2066a6f7d6bdb48ca72f531b8b14bb3bf2205cbb8625780827",
+  "status": "prepared_not_gpu_validated",
+  "original_trainer_modified": false
+}

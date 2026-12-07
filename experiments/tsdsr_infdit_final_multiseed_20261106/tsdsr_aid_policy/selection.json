@@ -1,0 +1,51 @@
+{
+  "algorithm": "frozen_policy_v1.3",
+  "selected_k": 8,
+  "selected_lora_blocks": [
+    "transformer_blocks.22",
+    "transformer_blocks.10",
+    "transformer_blocks.12",
+    "transformer_blocks.0",
+    "transformer_blocks.7",
+    "transformer_blocks.9",
+    "transformer_blocks.8",
+    "transformer_blocks.6"
+  ],
+  "selected_blocks": [
+    "transformer_blocks.22",
+    "transformer_blocks.10",
+    "transformer_blocks.12",
+    "transformer_blocks.0",
+    "transformer_blocks.7",
+    "transformer_blocks.9",
+    "transformer_blocks.8",
+    "transformer_blocks.6"
+  ],
+  "aggregate_scores": {
+    "transformer_blocks.0": 0.05896214208749614,
+    "transformer_blocks.1": 0.04329890093379102,
+    "transformer_blocks.2": 0.030335228177467404,
+    "transformer_blocks.3": 0.032426855090678004,
+    "transformer_blocks.4": 0.03675085599668961,
+    "transformer_blocks.5": 0.03130685943078396,
+    "transformer_blocks.6": 0.05063733033351165,
+    "transformer_blocks.7": 0.05705776101195522,
+    "transformer_blocks.8": 0.05352900411498495,
+    "transformer_blocks.9": 0.05637190137784109,
+    "transformer_blocks.10": 0.06857122095957188,
+    "transformer_blocks.11": 0.04258211469838156,
+    "transformer_blocks.12": 0.05970476680915613,
+    "transformer_blocks.13": 0.048787602004665837,
+    "transformer_blocks.14": 0.04524417060301638,
+    "transformer_blocks.15": 0.025280354560721936,
+    "transformer_blocks.16": 0.024912934870972587,
+    "transformer_blocks.17": 0.02186302532740946,
+    "transformer_blocks.18": 0.01786423171398899,
+    "transformer_blocks.19": 0.024824250880845635,
+    "transformer_blocks.20": 0.027919973311384183,
+    "transformer_blocks.21": 0.03567727611014136,
+    "transformer_blocks.22": 0.07242925204941843,
+    "transformer_blocks.23": 0.033661987545126594
+  },
+  "importance_csv": "${TSD_SR_ROOT}/outputs/tsdsr_aid2520_grad_profile_20_seed2026/lora_importance_evolution.csv"
+}
